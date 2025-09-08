@@ -1,9 +1,22 @@
 export function normalizeCars(apiResponse) {
-  if (!Array.isArray(apiResponse)) return { cars: [], pickup: "", returnLoc: "" };
+  if (!Array.isArray(apiResponse))
+    return {
+      cars: [],
+      pickup: "",
+      returnLoc: "",
+      pickupTime: "",
+      returnTime: "",
+    };
 
   const core = apiResponse[0]?.VehAvailRSCore;
   const pickup = core?.VehRentalCore?.PickUpLocation?.["@Name"] || "";
   const returnLoc = core?.VehRentalCore?.ReturnLocation?.["@Name"] || "";
+  const pickupTime =
+    core && core.VehRentalCore ? core.VehRentalCore["@PickUpDateTime"] : "";
+  const returnTime =
+    core && core.VehRentalCore ? core.VehRentalCore["@ReturnDateTime"] : "";
+  console.log("API response:", apiResponse[0]);
+  console.log("VehRentalCore:", apiResponse[0]?.VehAvailRSCore?.VehRentalCore);
 
   const cars = [];
 
@@ -14,8 +27,6 @@ export function normalizeCars(apiResponse) {
     for (const avail of vendorAvail?.VehAvails || []) {
       const vehicle = avail?.Vehicle || {};
       const total = avail?.TotalCharge || {};
-      
-      // Create a more reliable ID using vendor code, vehicle code, and model
       const vehicleCode = vehicle?.["@Code"] || "";
       const model = vehicle?.VehMakeModel?.["@Name"] || "";
       const id = `${vendorCode}:${vehicleCode}:${model}`;
@@ -34,11 +45,13 @@ export function normalizeCars(apiResponse) {
         code: vehicle?.["@Code"] || "",
         model: vehicle?.VehMakeModel?.["@Name"] || "",
         pictureUrl: (vehicle?.PictureURL || "").trim(),
-        price: Number(total?.["@EstimatedTotalAmount"] || total?.["@RateTotalAmount"] || 0),
+        price: Number(
+          total?.["@EstimatedTotalAmount"] || total?.["@RateTotalAmount"] || 0
+        ),
         currency: total?.["@CurrencyCode"] || "",
       });
     }
   }
 
-  return { cars, pickup, returnLoc };
+  return { cars, pickup, returnLoc, pickupTime, returnTime };
 }

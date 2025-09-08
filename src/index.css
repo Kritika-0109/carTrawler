@@ -201,6 +201,7 @@ select {
   display: block;     
   margin-bottom: 12px;   
   font-size: 18px;
+  font-weight: bold;
   color: var(--primary);
 }
 

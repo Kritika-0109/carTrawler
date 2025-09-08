@@ -12,22 +12,29 @@ export default function Home() {
   const [returnLoc, setReturnLoc] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [pickupTime, setPickupTime] = useState("");
+  const [returnTime, setReturnTime] = useState("");
 
   useEffect(() => {
     const loadCars = async () => {
       try {
         setLoading(true);
         setError(null);
-        
-        const res = await fetch("https://ajaxgeo.cartrawler.com/ctabe/cars.json");
+
+        const res = await fetch(
+          "https://ajaxgeo.cartrawler.com/ctabe/cars.json"
+        );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        
+
         const json = await res.json();
-        const { cars, pickup, returnLoc } = normalizeCars(json);
-        
+        const { cars, pickup, returnLoc, pickupTime, returnTime } =
+          normalizeCars(json);
         setCars(cars);
         setPickup(pickup);
         setReturnLoc(returnLoc);
+        setPickupTime(pickupTime);
+        setReturnTime(returnTime);
+        setReturnTime(returnTime);
       } catch (err) {
         console.warn("API failed, using fallback data:", err);
         setError("Using offline data");
@@ -39,7 +46,7 @@ export default function Home() {
         setLoading(false);
       }
     };
-    
+
     loadCars();
   }, []);
 
@@ -54,7 +61,12 @@ export default function Home() {
   return (
     <div className="container">
       {error && <div className="error-banner">{error}</div>}
-      <Legend pickup={pickup} return={returnLoc} />
+      <Legend
+        pickup={pickup}
+        pickupTime={pickupTime}
+        returnLoc={returnLoc}
+        returnTime={returnTime}
+      />
       <SortDropdown sortKey={sortKey} onChange={setSortKey} />
       <CarList cars={cars} sortKey={sortKey} />
     </div>

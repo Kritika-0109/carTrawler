@@ -81,23 +81,23 @@ The application fetches data from:
 
 ## Features Implemented
 
-### Core Requirements ✅
-- [x] Parse JSON feed from CarTrawler API
-- [x] Visual representation of car list with all attributes
-- [x] Individual car detail pages
-- [x] Price-based default sorting with dropdown
-- [x] Pickup/Return location legend
-- [x] Responsive design
-- [x] Clean, organized code structure
+### Core Requirements
+- Parse JSON feed from CarTrawler API
+- Visual representation of car list with all attributes
+- Individual car detail pages
+- Price-based default sorting with dropdown
+- Pickup/Return location legend
+- Responsive design
+- Clean, organized code structure
 
-### Additional Features ✅
-- [x] Car images with lazy loading
-- [x] Multiple sorting options (price, vendor, passengers, model)
-- [x] Loading states and error handling
-- [x] Currency formatting
-- [x] Hover effects and smooth transitions
-- [x] Mobile-responsive grid layout
-- [x] Back navigation from detail pages
+### Additional Features 
+- Car images with lazy loading
+- Multiple sorting options (price, vendor, passengers, model)
+- Loading states and error handling
+- Currency formatting
+- Hover effects and smooth transitions
+- Mobile-responsive grid layout
+- Back navigation from detail pages
 
 ## Browser Support
 
@@ -124,6 +124,3 @@ npm run build
 
 The built files will be in the `dist/` directory, ready for deployment to any static hosting service.
 
-## License
-
-This project is created for assessment purposes.
