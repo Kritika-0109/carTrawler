@@ -1,4 +1,5 @@
-import { formatDateTime } from "../utils/formateDate"
+import {formatDateTime} from "../utils/formatDate";
+
 export default function Legend({ pickup, pickupTime, returnLoc, returnTime }) {
   const formattedPickupTime = formatDateTime(pickupTime);
   const formattedReturnTime = formatDateTime(returnTime);
