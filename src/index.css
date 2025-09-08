@@ -1,11 +1,18 @@
+/* Theme */
 :root {
+  --primary: #E6356F;
+  --text: #333333;
+  --grey: #EFEFEF;
+  --white: #FFFFFF;
+  --border: #C7C7CD;
+
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--white);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -14,12 +21,12 @@
 }
 
 a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
 }
 a:hover {
-  color: #535bf2;
+  opacity: 0.85;
 }
 
 body {
@@ -45,20 +52,20 @@ button {
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: var(--primary);
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 4px auto var(--primary);
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color: var(--text);
+    background-color: var(--white);
   }
   a:hover {
-    color: #747bff;
+    opacity: 0.85;
   }
   button {
     background-color: #f9f9f9;
@@ -78,9 +85,9 @@ button:focus-visible {
   gap: 12px;
   margin-bottom: 24px;
   padding: 16px;
-  background: rgba(255,255,255,0.05);
+  background: var(--grey);
   border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid var(--border);
 }
 
 .legend-item { 
@@ -90,14 +97,14 @@ button:focus-visible {
 }
 
 .legend .label { 
-  opacity: 0.7; 
+  opacity: 0.8; 
   min-width: 64px; 
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .legend .value { 
-  font-weight: 600; 
-  color: #646cff;
+  font-weight: 700; 
+  color: var(--primary);
 }
 
 .sort-container {
@@ -108,16 +115,16 @@ button:focus-visible {
 }
 
 .sort-container label {
-  font-weight: 500;
-  opacity: 0.8;
+  font-weight: 600;
+  opacity: 0.9;
 }
 
 select {
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.05);
-  color: inherit;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
   font-size: 14px;
 }
 
@@ -129,20 +136,20 @@ select {
 
 .car-card {
   display: block;
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  background: rgba(255,255,255,0.03);
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background: var(--white);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
 .car-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  border-color: #646cff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border-color: var(--primary);
 }
 
 .car-image { 
@@ -150,7 +157,7 @@ select {
   height: 200px; 
   object-fit: cover; 
   display: block; 
-  background: #111; 
+  background: #f3f3f3; 
 }
 
 .car-content { 
@@ -160,8 +167,8 @@ select {
 .car-title { 
   margin: 0 0 12px; 
   font-size: 18px; 
-  font-weight: 600;
-  color: #646cff;
+  font-weight: bold;
+  color: var(--primary);
 }
 
 .car-attrs { 
@@ -172,19 +179,37 @@ select {
 }
 
 .pill { 
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px; 
   border-radius: 999px; 
-  border: 1px solid rgba(255,255,255,0.2); 
+  border: 1px solid var(--border); 
   font-size: 12px; 
-  background: rgba(255,255,255,0.05);
-  font-weight: 500;
+  background: var(--grey);
+  font-weight: 600;
+  color: var(--text);
 }
 
-.price { 
-  font-weight: 700; 
-  margin-right: auto; 
+.icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+.price {
+  display: block;     
+  margin-bottom: 12px;   
   font-size: 18px;
-  color: #4ade80;
+  color: var(--primary);
+}
+
+/* Larger price in Car Detail */
+.car-detail .price {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 8px 0;
+  color: var(--primary);   /* consistent theme color */
 }
 
 .car-detail { 
@@ -194,12 +219,12 @@ select {
 }
 
 .detail-image { 
-  width: 100%; 
-  max-height: 250px; 
+  width: 51vw; 
+  max-height: 100%; 
   object-fit: cover; 
   border-radius: 12px; 
   margin-bottom: 24px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
 }
 
 .specs { 
@@ -213,40 +238,43 @@ select {
 
 .specs li { 
   padding: 16px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(255,255,255,0.03);
-  transition: all 0.2s ease;
+  background: var(--white);
+  transition: border-color 0.2s ease;
 }
 
 .specs li:hover {
-  background: rgba(255,255,255,0.05);
-  border-color: rgba(100, 108, 255, 0.3);
+  border-color: var(--primary);
 }
 
 .specs strong {
-  color: #646cff;
+  color: var(--primary);
   margin-right: 8px;
+}
+
+.detail-header {
+  margin-bottom: 16px; /* pushes content below */
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 24px;
   padding: 8px 16px;
-  background: rgba(255,255,255,0.05);
+  background: var(--grey);
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .back-link:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: #646cff;
+  background: #e9e9e9;
+  border-color: var(--primary);
 }
+
 
 /* Loading State */
 .loading {
@@ -260,6 +288,47 @@ select {
   padding: 40px;
   color: #ff6b6b;
 }
+
+.car-detail-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-image {
+  max-width: 51vw;   /* smaller image */
+  height: 100%;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.car-detail-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--grey);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
